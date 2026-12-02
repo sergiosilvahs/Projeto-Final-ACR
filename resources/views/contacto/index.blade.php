@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Contacto — Grão & Folha')
+@section('content')
+<div class="section-head"><div><span class="eyebrow">Estamos por aqui</span><h2>Fala connosco</h2><p>Dúvidas sobre uma origem, um chá ou uma forma de preparação? Escreve-nos.</p></div></div>
+<div class="contact-grid"><section class="card"><span class="eyebrow">Grão & Folha</span><h2>Gostamos de conversar sobre café.</h2><p class="synopsis">Acreditamos que bons ingredientes e um pouco de tempo transformam uma pausa num ritual. Envia-nos uma mensagem e responderemos assim que possível.</p><div class="spec-list"><div class="spec-row"><span>Email</span><strong>{{ config('mail.contact_address') }}</strong></div><div class="spec-row"><span>Local</span><strong>Funchal, Madeira</strong></div></div></section><section class="card"><form method="POST" action="{{ route('contacto.store') }}">@csrf<label for="nome">Nome</label><input id="nome" name="nome" value="{{ old('nome') }}" required><label for="email">Email</label><input id="email" type="email" name="email" value="{{ old('email') }}" required><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required>{{ old('mensagem') }}</textarea><button type="submit">Enviar mensagem →</button></form></section></div>
+@endsection

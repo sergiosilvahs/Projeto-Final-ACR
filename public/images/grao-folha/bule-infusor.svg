@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#e4e6d8"/>
+      <stop offset="1" stop-color="#b6c0a7"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1">
+      <stop stop-color="#fff" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#f8f7ed" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="tea" x2="0" y2="1">
+      <stop stop-color="#b7a052" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#6b7040" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#background)"/>
+  <circle cx="160" cy="170" r="132" fill="#f4efdc" opacity=".42"/>
+  <circle cx="730" cy="710" r="184" fill="#71805d" opacity=".12"/>
+  <ellipse cx="444" cy="754" rx="274" ry="37" fill="#384130" opacity=".2"/>
+  <path d="M620 353c100-40 154-10 153 89-1 98-71 131-144 95" fill="none" stroke="#64705a" stroke-width="25" stroke-linecap="round"/>
+  <path d="M274 420c-74-53-104-90-123-164 85 12 144 54 177 126" fill="url(#glass)" stroke="#f8f7ed" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M282 390c0-103 69-174 165-174s165 71 165 174v273c0 54-39 94-94 94H376c-55 0-94-40-94-94z" fill="url(#glass)" stroke="#f8f7ed" stroke-width="16"/>
+  <path d="M300 511h294v152c0 43-31 74-76 74H376c-45 0-76-31-76-74z" fill="url(#tea)"/>
+  <path d="M342 376h209v111H342z" fill="#e1e4d7" fill-opacity=".72" stroke="#f8f7ed" stroke-width="10"/>
+  <path d="M380 374v108m44-108v108m44-108v108m44-108v108" stroke="#788367" stroke-width="5" opacity=".7"/>
+  <path d="M347 363h199" stroke="#65725a" stroke-width="18" stroke-linecap="round"/>
+  <path d="M395 227c0-25 20-45 45-45s45 20 45 45" fill="#66745c"/>
+  <path d="M360 699h215" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".64"/>
+  <text x="450" y="812" text-anchor="middle" fill="#35402f" font-family="Georgia,serif" font-size="29" letter-spacing="5">BULE COM INFUSOR</text>
+</svg>

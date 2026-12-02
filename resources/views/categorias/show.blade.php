@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title', $categoria->nome.' — Grão & Folha')
+@section('content')
+<div class="breadcrumb"><a href="{{ route('home') }}">Início</a> / <a href="{{ route('categorias.index') }}">Coleções</a> / {{ $categoria->nome }}</div>
+<div class="detail-grid category-detail"><div class="category-detail-image"><img src="{{ imagem_url($categoria->imagem_url) }}" alt="{{ $categoria->nome }}"></div><section class="card category-hero"><span class="eyebrow">A nossa coleção</span><h1>{{ $categoria->nome }}</h1><p>{{ $categoria->descricao }}</p><div class="spec-list"><div class="spec-row"><span>Produtos disponíveis</span><strong>{{ $produtos->count() }}</strong></div></div></section></div>
+<div class="section-head"><div><span class="eyebrow">Escolhas da coleção</span><h2>{{ $produtos->count() }} produto(s)</h2></div></div>
+<div class="grid">@forelse($produtos as $produto)<article class="card product-card"><a class="product-image" href="{{ route('produtos.show',$produto) }}"><img src="{{ imagem_url($produto->imagem_url) }}" alt="{{ $produto->nome }}" loading="lazy"></a><div class="product-body"><span class="product-category">{{ $categoria->nome }}</span><h3><a href="{{ route('produtos.show',$produto) }}">{{ $produto->nome }}</a></h3><span class="meta">{{ $produto->marca }}</span><span class="price">{{ number_format((float)$produto->preco,2,',',' ') }} €</span><form method="POST" action="{{ route('carrinho.adicionar',$produto) }}">@csrf<button class="ghost small" type="submit">Adicionar ao carrinho</button></form></div></article>@empty<div class="card empty">Ainda não há produtos publicados nesta coleção.</div>@endforelse</div>
+@endsection

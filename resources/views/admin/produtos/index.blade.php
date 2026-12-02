@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Gerir produtos — Grão & Folha')
+@section('content')
+<div class="section-head"><div><span class="eyebrow">Administração</span><h2>Produtos da loja</h2><p>Gere produtos, stock e publicação.</p></div><a class="button" href="{{ route('admin.produtos.create') }}">+ Novo produto</a></div>
+<div class="card table-wrap"><table><thead><tr><th>Produto</th><th>Coleção</th><th>Preço</th><th>Stock</th><th>Estado</th><th>Ações</th></tr></thead><tbody>@foreach($produtos as $produto)<tr><td><strong>{{ $produto->nome }}</strong><br><span class="meta">{{ $produto->marca }}</span></td><td>{{ $produto->categoria->nome }}</td><td>{{ number_format((float)$produto->preco,2,',',' ') }} €</td><td>{{ $produto->stock }}</td><td><span class="badge {{ $produto->aprovado?'badge-ok':'badge-warn' }}">{{ $produto->aprovado?'Publicado':'Pendente' }}</span></td><td><a class="button ghost small" href="{{ route('admin.produtos.edit',$produto) }}">Editar</a><form method="POST" action="{{ route('admin.produtos.destroy',$produto) }}" style="display:inline">@csrf @method('DELETE')<button class="danger small" type="submit" onclick="return confirm('Eliminar produto?')">Eliminar</button></form></td></tr>@endforeach</tbody></table></div><div class="pagination-wrap">{{ $produtos->links() }}</div>
+@endsection
